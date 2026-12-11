@@ -4,26 +4,23 @@ import java.time.LocalDateTime;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
-import com.learnview.domain.TestQuestion;
+import com.learnview.domain.Question;
 
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-
-@Data
-@EqualsAndHashCode(callSuper = false)
 @JsonInclude(Include.NON_NULL)
-public class TestResults extends AbstractResponse {
+public record TestResults(
+        String msg,
+        String testID,
+        String username,
+        String exam,
+        LocalDateTime when,
+        Integer correct,
+        Integer total,
+        Integer position,
+        Question question,
+        Answer answer) {
 
-    private String        testID;
-    private String        username;
-    private String        exam;
-    private LocalDateTime when;
-    private Integer       correct;
-    private Integer       total;
-    private Integer       position;
-
-    private TestQuestion question;
-
-    private Answer answer;
+    public static TestResults error(String msg) {
+        return new TestResults(msg, null, null, null, null, null, null, null, null, null);
+    }
 
 }

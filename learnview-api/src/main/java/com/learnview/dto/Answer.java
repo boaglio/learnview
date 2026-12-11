@@ -2,24 +2,20 @@ package com.learnview.dto;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.learnview.domain.Option;
 
-import lombok.Data;
-import lombok.EqualsAndHashCode;
+@JsonInclude(Include.NON_NULL)
+public record Answer(String testID, String questionID, List<Option> options, Integer position, Boolean correct) {
 
-@Data
-public class Answer {
+    /** The answer as stored inside its test: no test id, not graded yet. */
+    public Answer toStored() {
+        return new Answer(null, questionID, options, position, null);
+    }
 
-    private String testID;
-    private String questionID;
-
-    @EqualsAndHashCode.Exclude
-    private List<Option> options;
-
-    @EqualsAndHashCode.Exclude
-    private Integer position;
-
-    @EqualsAndHashCode.Exclude
-    private Boolean correct;
+    public Answer withCorrect(boolean isCorrect) {
+        return new Answer(testID, questionID, options, position, isCorrect);
+    }
 
 }

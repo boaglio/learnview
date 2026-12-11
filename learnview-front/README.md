@@ -1,24 +1,27 @@
 # learnview
 
+Vue 3 front end, built with [Vite](https://vite.dev/).
+
 ## Project setup
 ```
-npm install
+npm ci
 ```
 
-### Compiles and hot-reloads for development
+### Dev server with hot reload (http://localhost:8080)
 ```
-npm run serve
+npm run dev
 ```
 
-### Compiles and minifies for production
+### Build for production (output in `dist/`)
 ```
 npm run build
+npm run preview
 ```
 
-### Lints and fixes files
+### Lint
 ```
 npm run lint
 ```
 
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+The API URL is set in `src/main.js` (`http://localhost:9000`). The API only accepts
+browser requests from `http://localhost:8080`, so keep that port.

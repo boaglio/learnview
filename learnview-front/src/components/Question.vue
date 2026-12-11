@@ -6,7 +6,7 @@
    <h1 class="c">New Question</h1>   
     <div class="card m-3"> 
      <div class="card-body">
-      <Form id="questionForm" @submit="onSubmit" :validation-schema="schema" v-slot="{ errors }">
+      <VForm id="questionForm" @submit="exportJSON" :validation-schema="schema" v-slot="{ errors }">
 
       <div class="row mb-3">
        <label for="category" class="col-sm-2 col-form-labell">category</label>
@@ -185,21 +185,21 @@
       </div>   
  
       <div class="form-group"> 
-        <button type="submit" @click="exportJSON()" class="btn btn-success">Export JSON</button>
+        <button type="submit" class="btn btn-success">Export JSON</button>
         &nbsp;
-        <button @click="fillSample1()" class="btn btn-info">Fill with sample 1</button>
+        <button type="button" @click="fillSample1()" class="btn btn-info">Fill with sample 1</button>
         &nbsp;
-        <button @click="fillSample2()" class="btn btn-info">Fill with sample 2</button>
+        <button type="button" @click="fillSample2()" class="btn btn-info">Fill with sample 2</button>
         &nbsp;
-        <router-link :to="{name: 'home'}"><button class="btn btn-primary">Back</button></router-link> 
+        <router-link :to="{name: 'home'}"><button type="button" class="btn btn-primary">Back</button></router-link> 
       </div>
-     </Form>
+     </VForm>
      <div id="responseJSON" style="display:none;text-align:left" >
       <h2>Please copy this JSON and submit a new Pull Request</h2>
       <hr/>
       <pre><div id="jsonCode">{{resJSON}}</div></pre>
       <hr/>
-      <router-link :to="{name: 'home'}"><button class="btn btn-primary">Back</button></router-link> 
+      <router-link :to="{name: 'home'}"><button type="button" class="btn btn-primary">Back</button></router-link> 
      </div>     
     </div>
   </div> 
@@ -216,13 +216,12 @@ import questionService from '../domain/question/QuestionService.js';
 export default {
 
   components: {
-    Form,
+    VForm: Form,
     Field,
   },
  
     setup() {
         const schema = Yup.object().shape({
-            title: Yup.string().required('Title is required'),
             category: Yup.string().required('Category is required'),
             subcategory: Yup.string() .required('SubCategory is required'),                
             exam: Yup.string() .required('Exam is required'),                
@@ -231,14 +230,8 @@ export default {
             text: Yup.string() .required('Text is required')
         });
 
-        const onSubmit = values => {
-            // display form values on success
-            alert('SUCCESS!! :-)\n\n' + JSON.stringify(values, null, 4));
-        }
-
         return {
-            schema,
-            onSubmit
+            schema
         };
     },
    data() {
@@ -259,8 +252,8 @@ export default {
            console.log(question);
            document.getElementById('questionForm').style.setProperty('display','none');
            document.getElementById('responseJSON').style.setProperty('display','block');
-        });
-        err => console.log(err);
+        })
+        .catch(err => console.log(err));
 
     },
 

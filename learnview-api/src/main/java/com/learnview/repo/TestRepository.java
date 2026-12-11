@@ -10,6 +10,6 @@ import com.learnview.domain.Test;
 @Repository
 public interface TestRepository extends MongoRepository<Test, String> {
 
-    List<Test> findAllOrderByWhen();
+    List<Test> findAllByOrderByWhenDesc();
 
 }

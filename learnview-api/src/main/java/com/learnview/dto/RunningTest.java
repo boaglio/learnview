@@ -2,19 +2,14 @@ package com.learnview.dto;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
+import com.learnview.domain.Question;
 import com.learnview.domain.Test;
-import com.learnview.domain.TestQuestion;
 
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-
-@Data
-@EqualsAndHashCode(callSuper = false)
 @JsonInclude(Include.NON_NULL)
-public class RunningTest extends AbstractResponse {
+public record RunningTest(String msg, Question question, Test test) {
 
-    private TestQuestion question;
-
-    private Test test;
+    public static RunningTest error(String msg) {
+        return new RunningTest(msg, null, null);
+    }
 
 }

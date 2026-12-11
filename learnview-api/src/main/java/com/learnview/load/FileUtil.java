@@ -1,24 +1,25 @@
 package com.learnview.load;
 
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.util.stream.Collectors;
 
-import lombok.extern.java.Log;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-@Log
-public class FileUtil {
+public final class FileUtil {
+
+    private static final Logger log = LoggerFactory.getLogger(FileUtil.class);
+
+    private FileUtil() {
+    }
 
     public static String convertFile2String(String filepath) {
-
-        String returnStr = "";
         try {
-            Path path = Paths.get(filepath);
-            returnStr = Files.readAllLines(path).stream().collect(Collectors.joining("\n"));
-        } catch (Exception e) {
-            log.info("Error reading file [" + filepath + "]: " + e.getMessage());
+            return String.join("\n", Files.readAllLines(Path.of(filepath)));
+        } catch (IOException e) {
+            log.info("Error reading file [{}]: {}", filepath, e.getMessage());
+            return "";
         }
-        return returnStr;
     }
 }

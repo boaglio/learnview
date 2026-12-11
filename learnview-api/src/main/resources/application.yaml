@@ -8,9 +8,9 @@ springdoc:
 info:
   app:
    name: LearnView
-   version: ${pom.version}
+   version: "@project.version@"
    java:
-    version: ${java.version}
+    version: "@java.version@"
 
 logging:
   level:
@@ -41,6 +41,9 @@ management:
           - mappings
           
 spring:
+ threads:
+   virtual:
+     enabled: true
  profiles:
    active: development
 --- 
@@ -66,7 +69,4 @@ spring:
       port: 27017
       database: learnview   
 load:
-  path: /usr/local/lib/load/         
----    
-  thymeleaf: 
-    cache: false
+  path: /usr/local/lib/load/

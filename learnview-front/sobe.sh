@@ -1,4 +1,4 @@
 
 # npm run dev
 
-npm run serve
+npm run dev

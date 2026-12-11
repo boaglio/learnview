@@ -17,9 +17,9 @@ public interface QuestionRepository extends MongoRepository<Question, String> {
 
     long countByCategoryAndSubcategory(String category, String subcategory);
 
-    // get questions for exam
-    List<Question> findByExam(String exam);
+    // get questions for exam, in a stable order (the test stores positions into this list)
+    List<Question> findByExamOrderByIdAsc(String exam);
 
-    Question findTopByOrderByIdDesc();
+    Question findTopByExamOrderByIdDesc(String exam);
 
 }

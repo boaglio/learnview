@@ -27,7 +27,7 @@ public class SortQuestionTest {
         assertThat(numbers2).contains(3);
         System.out.println(numbers2);
 
-        assertThat(numbers2).containsAll(numbers2);
+        assertThat(numbers2).containsExactlyInAnyOrderElementsOf(numbers1);
 
     }
 
@@ -52,7 +52,7 @@ public class SortQuestionTest {
         assertThat(numbers2).contains(5);
         System.out.println(numbers2);
 
-        assertThat(numbers2).containsAll(numbers2);
+        assertThat(numbers2).containsExactlyInAnyOrderElementsOf(numbers1);
 
     }
 

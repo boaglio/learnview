@@ -6,8 +6,6 @@
 
 <script> 
 
-import "bootstrap/dist/css/bootstrap.min.css";
-
 import { routes }  from './routes';
 import SimpleMenu from './components/shared/SimpleMenu.vue'
 

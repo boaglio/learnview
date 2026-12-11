@@ -2,35 +2,28 @@ package com.learnview;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.nio.file.StandardOpenOption;
-import java.util.Arrays;
+import java.nio.file.Path;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import com.learnview.load.FileUtil;
 
 class LearnViewApplicationTests {
 
     @Test
-    public void testReadTmpFiLe() throws IOException {
+    void testReadTmpFile(@TempDir Path tmpDir) throws IOException {
 
-        String tmpdir = System.getProperty("java.io.tmpdir");
-        String filename = tmpdir + File.separator + "test-file.txt";
+        Path file = tmpDir.resolve("test-file.txt");
+        Files.write(file, List.of("1st line", "2nd line"), StandardCharsets.UTF_8);
 
-        List<String> lines = Arrays.asList("1st line", "2nd line");
-        Files.write(Paths.get(filename), lines, StandardCharsets.UTF_8, StandardOpenOption.CREATE,
-                StandardOpenOption.APPEND);
+        String fileTest = FileUtil.convertFile2String(file.toString());
 
-        String fileTest = FileUtil.convertFile2String(filename);
-
-        assertThat(fileTest).isNotEmpty();
-        assertThat(fileTest).contains("1st line");
+        assertThat(fileTest).isEqualTo("1st line\n2nd line");
     }
 
 }

@@ -1,8 +1,5 @@
 <template>
    <div class="container">
-    <head>
-     <title>{{ exam }} - {{ user }}</title> 
-    </head>
     <h1 class="c">New Test {{ exam }} - {{ user }} </h1>  
   </div>
 </template>
@@ -19,7 +16,7 @@ export default {
     console.log('exam=['+this.exam+'] user=['+this.user+']');    
     console.log('Loading exam...');
     this.test = new test(this.exam,this.user);
-    this.service = new TestService(this.$http);
+    this.service = new TestService(this.$API_URL);
   //  this.question = this.service.newTest(this.test);
     
   },
@@ -27,7 +24,7 @@ export default {
    data() {
      return {        
            exam: this.$route.params.exam,
-           user: this.$route.params.user,
+           user: this.$route.query.user,
            question:new question()
      }
    },

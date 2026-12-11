@@ -1,17 +1,14 @@
 package com.learnview.util;
 
-public class IdManager {
+public final class IdManager {
 
+    private IdManager() {
+    }
+
+    /** Next id for an exam, e.g. "1Z0-819-009" becomes "1Z0-819-010". */
     public static String getNext(String exam, String lastId) {
-
-        String id = lastId.substring(exam.length() + 1);
-
-        int intId = Integer.valueOf(id);
-
-        String formattedId = String.format("%03d", ++intId);
-
-        return exam + "-" + formattedId;
-
+        int intId = Integer.parseInt(lastId.substring(exam.length() + 1));
+        return "%s-%03d".formatted(exam, intId + 1);
     }
 
 }
