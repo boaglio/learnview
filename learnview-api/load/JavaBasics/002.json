@@ -1,0 +1,40 @@
+{
+    "id": "JavaBasics-002",
+    "category": "Java",
+    "subcategory": "operators",
+    "exam": "JavaBasics",
+    "tags": [
+        "operators",
+        "arithmetic",
+        "easy"
+    ],
+    "text": "What does this line print?",
+    "code": "System.out.println(7 / 2 * 2.0);",
+    "options": [
+        {
+            "option": "7.0",
+            "answer": "That would need 7 / 2 to be 3.5, but both operands are int.",
+            "correct": false
+        },
+        {
+            "option": "6.0",
+            "answer": "7 / 2 is integer division (3), then 3 * 2.0 is a double: 6.0.",
+            "correct": true
+        },
+        {
+            "option": "6",
+            "answer": "The second operand is a double, so the result is a double and prints with a decimal point.",
+            "correct": false
+        },
+        {
+            "option": "7",
+            "answer": "Integer division truncates, and the result is a double anyway.",
+            "correct": false
+        }
+    ],
+    "explanation": "Operators of the same precedence are evaluated left to right. 7 / 2 has two int operands, so it is integer division and gives 3 (the fraction is dropped). Then 3 * 2.0 promotes 3 to double and gives 6.0.",
+    "source": {
+        "description": "JLS 15.17.2 - Division Operator /",
+        "link": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.17.2"
+    }
+}

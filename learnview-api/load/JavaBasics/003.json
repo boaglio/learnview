@@ -1,0 +1,40 @@
+{
+    "id": "JavaBasics-003",
+    "category": "Java",
+    "subcategory": "String",
+    "exam": "JavaBasics",
+    "tags": [
+        "string",
+        "immutability",
+        "easy"
+    ],
+    "text": "What does this code print?",
+    "code": "String s = \"java\";\ns.toUpperCase();\ns.concat(\" rocks\");\nSystem.out.println(s);",
+    "options": [
+        {
+            "option": "JAVA rocks",
+            "answer": "Both calls return new strings that are thrown away.",
+            "correct": false
+        },
+        {
+            "option": "JAVA",
+            "answer": "toUpperCase() does not change s, it returns a new String.",
+            "correct": false
+        },
+        {
+            "option": "java",
+            "answer": "Strings are immutable and the results of both calls were ignored.",
+            "correct": true
+        },
+        {
+            "option": "java rocks",
+            "answer": "concat() also returns a new String instead of changing s.",
+            "correct": false
+        }
+    ],
+    "explanation": "String objects are immutable. Methods such as toUpperCase() and concat() never modify the string they are called on: they return a new String. Since the return values are not assigned to anything, s still refers to \"java\". To keep the result you would write s = s.toUpperCase();",
+    "source": {
+        "description": "Java SE 25 API - java.lang.String",
+        "link": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html"
+    }
+}

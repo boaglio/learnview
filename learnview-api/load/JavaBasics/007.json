@@ -1,0 +1,40 @@
+{
+    "id": "JavaBasics-007",
+    "category": "Java",
+    "subcategory": "switch",
+    "exam": "JavaBasics",
+    "tags": [
+        "switch",
+        "control-flow",
+        "medium"
+    ],
+    "text": "What does this code print?",
+    "code": "int x = 2;\nswitch (x) {\n    case 1: System.out.print(\"one \");\n    case 2: System.out.print(\"two \");\n    case 3: System.out.print(\"three \");\n    default: System.out.print(\"other \");\n}",
+    "options": [
+        {
+            "option": "two",
+            "answer": "There is no break, so execution continues into the next cases.",
+            "correct": false
+        },
+        {
+            "option": "two three",
+            "answer": "Without break, execution also runs the default label.",
+            "correct": false
+        },
+        {
+            "option": "two three other",
+            "answer": "Execution starts at case 2 and falls through every label below it.",
+            "correct": true
+        },
+        {
+            "option": "one two three other",
+            "answer": "Execution starts at the matching label, case 2, not at the top.",
+            "correct": false
+        }
+    ],
+    "explanation": "In a classic switch statement with colon labels, execution jumps to the matching case and then falls through to every following statement until a break (or the end of the switch). Here there is no break, so it prints \"two three other \". The arrow form (case 2 -> ...) of Java 14+ does not fall through.",
+    "source": {
+        "description": "JLS 14.11 - The switch Statement",
+        "link": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html#jls-14.11"
+    }
+}

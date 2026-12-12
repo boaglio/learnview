@@ -1,0 +1,39 @@
+{
+    "id": "JavaBasics-001",
+    "category": "Java",
+    "subcategory": "variables",
+    "exam": "JavaBasics",
+    "tags": [
+        "variables",
+        "easy"
+    ],
+    "text": "What is the result of compiling and running this code?",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int x;\n        System.out.println(x);\n    }\n}",
+    "options": [
+        {
+            "option": "It prints 0",
+            "answer": "Fields get default values, but local variables do not.",
+            "correct": false
+        },
+        {
+            "option": "It prints null",
+            "answer": "x is a primitive int, it can never be null.",
+            "correct": false
+        },
+        {
+            "option": "Compilation fails",
+            "answer": "A local variable must be definitely assigned before it is read.",
+            "correct": true
+        },
+        {
+            "option": "An exception is thrown at runtime",
+            "answer": "The code never gets to run: the compiler rejects it.",
+            "correct": false
+        }
+    ],
+    "explanation": "Local variables have no default value. The compiler checks that every local variable is definitely assigned before it is used, so reading x is a compile-time error (\"variable x might not have been initialized\"). Instance and static fields, on the other hand, are initialized to 0, false or null.",
+    "source": {
+        "description": "JLS 16 - Definite Assignment",
+        "link": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-16.html"
+    }
+}

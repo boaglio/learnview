@@ -1,0 +1,40 @@
+{
+    "id": "JavaBasics-009",
+    "category": "Java",
+    "subcategory": "methods",
+    "exam": "JavaBasics",
+    "tags": [
+        "methods",
+        "pass-by-value",
+        "medium"
+    ],
+    "text": "What does this code print?",
+    "code": "public class Main {\n    static void change(int n, int[] arr) {\n        n = 10;\n        arr[0] = 10;\n    }\n\n    public static void main(String[] args) {\n        int n = 1;\n        int[] arr = {1};\n        change(n, arr);\n        System.out.println(n + \" \" + arr[0]);\n    }\n}",
+    "options": [
+        {
+            "option": "1 1",
+            "answer": "The method changes the array object, which main also refers to.",
+            "correct": false
+        },
+        {
+            "option": "10 10",
+            "answer": "n inside change() is a copy, so main's n is not affected.",
+            "correct": false
+        },
+        {
+            "option": "1 10",
+            "answer": "The int is copied, the array reference is copied too, but both copies point to the same array.",
+            "correct": true
+        },
+        {
+            "option": "10 1",
+            "answer": "Assigning to a parameter never changes the caller's variable.",
+            "correct": false
+        }
+    ],
+    "explanation": "Java always passes arguments by value. For the int, the method receives a copy, so n = 10 only changes the copy. For the array, the method receives a copy of the reference, which still points to the same array object, so arr[0] = 10 changes the array that main sees.",
+    "source": {
+        "description": "JLS 8.4.1 - Formal Parameters",
+        "link": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html#jls-8.4.1"
+    }
+}

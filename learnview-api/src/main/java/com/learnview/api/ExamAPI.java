@@ -1,6 +1,8 @@
 package com.learnview.api;
 
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -24,7 +26,10 @@ public class ExamAPI {
 
     @GetMapping("/exams")
     public List<Exam> findExams() {
-        return questionRepository.findAll().stream().map(q -> new Exam(q.exam(), q.category())).distinct().toList();
+        // one entry per exam, even when its questions use different categories
+        Map<String, String> categoryByExam = new TreeMap<>();
+        questionRepository.findAll().forEach(q -> categoryByExam.putIfAbsent(q.exam(), q.category()));
+        return categoryByExam.entrySet().stream().map(e -> new Exam(e.getKey(), e.getValue())).toList();
     }
 
 }

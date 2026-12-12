@@ -51,11 +51,10 @@ spring:
    config:
         activate:
             on-profile: development
-   data:
-    mongodb:
-      host: localhost
-      port: 27017
-      database: learnview
+   mongodb:
+     host: localhost
+     port: 27017
+     database: learnview
 load:
   path: ./load        
 --- 
@@ -63,10 +62,9 @@ spring:
    config:
         activate:
             on-profile: docker
-   data:
-    mongodb:
-      host: localhost
-      port: 27017
-      database: learnview   
+   mongodb:
+     host: localhost
+     port: 27017
+     database: learnview   
 load:
   path: /usr/local/lib/load/

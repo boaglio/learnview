@@ -37,7 +37,8 @@ You don't need to code to help, you can provide new questions for our exams (or 
 
 So far we have these exams:
 
-- Java 11 exam (1Z0-819) 
+- Java Basics (JavaBasics) - 10 questions on variables, operators, strings, arrays, switch and methods
+- Java 11 exam (1Z0-819)
 - MockTest (internal usage for unit test)
 
 All questions are in the `learnview-api/load/<exam>/` folders, one JSON file per question.

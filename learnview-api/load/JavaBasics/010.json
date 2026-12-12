@@ -1,0 +1,45 @@
+{
+    "id": "JavaBasics-010",
+    "category": "Java",
+    "subcategory": "primitive types",
+    "exam": "JavaBasics",
+    "tags": [
+        "primitives",
+        "casting",
+        "hard"
+    ],
+    "text": "Which of these lines compile? (choose all that apply)",
+    "code": "byte b = 10;      // line 1\nb = b + 1;        // line 2\nb += 1;           // line 3\nlong l = 100;     // line 4\nfloat f = 1.5;    // line 5",
+    "options": [
+        {
+            "option": "line 1",
+            "answer": "10 is a constant that fits in a byte, so it is narrowed automatically.",
+            "correct": true
+        },
+        {
+            "option": "line 2",
+            "answer": "b + 1 is an int, and assigning an int expression to a byte needs a cast.",
+            "correct": false
+        },
+        {
+            "option": "line 3",
+            "answer": "Compound assignment includes an implicit cast back to byte.",
+            "correct": true
+        },
+        {
+            "option": "line 4",
+            "answer": "An int value always widens to long.",
+            "correct": true
+        },
+        {
+            "option": "line 5",
+            "answer": "1.5 is a double literal; a float needs 1.5f or a cast.",
+            "correct": false
+        }
+    ],
+    "explanation": "Arithmetic on byte, short and char promotes the operands to int, so b + 1 is an int and cannot be assigned to a byte without a cast. A compound assignment such as b += 1 is defined as b = (byte)(b + 1), so it compiles. A constant int that fits the range can be assigned to a byte, int widens to long automatically, but a double literal cannot be assigned to a float without the f suffix or a cast.",
+    "source": {
+        "description": "JLS 15.26.2 - Compound Assignment Operators",
+        "link": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.26.2"
+    }
+}

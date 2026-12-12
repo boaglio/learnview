@@ -1,0 +1,40 @@
+{
+    "id": "JavaBasics-008",
+    "category": "Java",
+    "subcategory": "arrays",
+    "exam": "JavaBasics",
+    "tags": [
+        "arrays",
+        "default-values",
+        "medium"
+    ],
+    "text": "What does this code print?",
+    "code": "String[] names = new String[2];\nSystem.out.println(names[0] + names.length);",
+    "options": [
+        {
+            "option": "2",
+            "answer": "names[0] is not an empty string: it is null.",
+            "correct": false
+        },
+        {
+            "option": "null2",
+            "answer": "Array elements of reference type start as null, and String + int concatenates.",
+            "correct": true
+        },
+        {
+            "option": "A NullPointerException is thrown",
+            "answer": "String concatenation turns a null reference into the text \"null\".",
+            "correct": false
+        },
+        {
+            "option": "Compilation fails",
+            "answer": "The expression is String + int, which is valid concatenation.",
+            "correct": false
+        }
+    ],
+    "explanation": "Array elements are always initialized to their default value, which is null for reference types such as String. Because the left operand has type String, + is string concatenation; a null reference is converted to \"null\", and the int 2 is appended, giving \"null2\".",
+    "source": {
+        "description": "JLS 10.3 - Array Creation",
+        "link": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-10.html#jls-10.3"
+    }
+}

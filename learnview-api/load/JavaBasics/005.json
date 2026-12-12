@@ -1,0 +1,40 @@
+{
+    "id": "JavaBasics-005",
+    "category": "Java",
+    "subcategory": "operators",
+    "exam": "JavaBasics",
+    "tags": [
+        "operators",
+        "increment",
+        "medium"
+    ],
+    "text": "What does this code print?",
+    "code": "int i = 5;\nint j = i++ + ++i;\nSystem.out.println(i + \" \" + j);",
+    "options": [
+        {
+            "option": "7 12",
+            "answer": "i++ gives 5 (i becomes 6), ++i makes i 7 and gives 7: j = 5 + 7.",
+            "correct": true
+        },
+        {
+            "option": "7 11",
+            "answer": "That would need the second operand to be 6, but ++i increments before giving its value.",
+            "correct": false
+        },
+        {
+            "option": "6 11",
+            "answer": "i is incremented twice, so it ends at 7.",
+            "correct": false
+        },
+        {
+            "option": "7 13",
+            "answer": "The postfix i++ gives the old value, 5, not 6.",
+            "correct": false
+        }
+    ],
+    "explanation": "Operands are evaluated left to right. The postfix i++ evaluates to the current value (5) and then increments i to 6. The prefix ++i increments i to 7 first and evaluates to 7. So j = 5 + 7 = 12 and i ends at 7.",
+    "source": {
+        "description": "JLS 15.14.2 - Postfix Increment Operator ++",
+        "link": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.14.2"
+    }
+}

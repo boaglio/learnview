@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 224" role="img" aria-label="Java Basics exam">
+  <circle cx="112" cy="112" r="106" fill="#5382a1"/>
+  <circle cx="112" cy="112" r="88" fill="#ffffff" stroke="#f89820" stroke-width="8"/>
+  <text x="112" y="100" text-anchor="middle" font-family="Georgia, serif" font-size="40" font-weight="700" fill="#1f2d3d">Java</text>
+  <text x="112" y="138" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#5382a1">Basics</text>
+  <text x="112" y="166" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#1f2d3d">Exam</text>
+</svg>

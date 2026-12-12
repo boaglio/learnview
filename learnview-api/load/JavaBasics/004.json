@@ -1,0 +1,40 @@
+{
+    "id": "JavaBasics-004",
+    "category": "Java",
+    "subcategory": "String",
+    "exam": "JavaBasics",
+    "tags": [
+        "string",
+        "equality",
+        "medium"
+    ],
+    "text": "What does this code print?",
+    "code": "String a = \"hi\";\nString b = new String(\"hi\");\nSystem.out.println((a == b) + \" \" + a.equals(b));",
+    "options": [
+        {
+            "option": "true true",
+            "answer": "new String(...) always creates a new object, so the references differ.",
+            "correct": false
+        },
+        {
+            "option": "false true",
+            "answer": "== compares references, equals() compares the characters.",
+            "correct": true
+        },
+        {
+            "option": "true false",
+            "answer": "equals() compares content, and both contain \"hi\".",
+            "correct": false
+        },
+        {
+            "option": "false false",
+            "answer": "The contents are equal, so equals() returns true.",
+            "correct": false
+        }
+    ],
+    "explanation": "For objects, == checks whether two references point to the same object. The literal \"hi\" comes from the string pool, while new String(\"hi\") always creates a separate object, so a == b is false. String.equals() compares the characters, so a.equals(b) is true. Always use equals() to compare strings.",
+    "source": {
+        "description": "JLS 15.21.3 - Reference Equality Operators == and !=",
+        "link": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.21.3"
+    }
+}

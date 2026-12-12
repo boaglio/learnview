@@ -1,0 +1,45 @@
+{
+    "id": "JavaBasics-006",
+    "category": "Java",
+    "subcategory": "identifiers",
+    "exam": "JavaBasics",
+    "tags": [
+        "identifiers",
+        "syntax",
+        "easy"
+    ],
+    "text": "Which of these are valid names for a local variable? (choose all that apply)",
+    "code": "int _name;\nint $value;\nint 2nd;\nint my-var;\nint class;",
+    "options": [
+        {
+            "option": "_name",
+            "answer": "An identifier may start with an underscore.",
+            "correct": true
+        },
+        {
+            "option": "$value",
+            "answer": "An identifier may start with a dollar sign.",
+            "correct": true
+        },
+        {
+            "option": "2nd",
+            "answer": "An identifier cannot start with a digit.",
+            "correct": false
+        },
+        {
+            "option": "my-var",
+            "answer": "The hyphen is the minus operator, not part of a name.",
+            "correct": false
+        },
+        {
+            "option": "class",
+            "answer": "class is a reserved keyword.",
+            "correct": false
+        }
+    ],
+    "explanation": "An identifier must start with a letter, an underscore (_) or a dollar sign ($), and may then contain letters, digits, _ and $. It cannot start with a digit, cannot contain characters such as - or spaces, and cannot be a reserved keyword like class, int or new.",
+    "source": {
+        "description": "JLS 3.8 - Identifiers",
+        "link": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-3.html#jls-3.8"
+    }
+}

@@ -1,34 +1,27 @@
 <template>
-  <simple-menu :routes="routes"/>  
-<router-view></router-view>
-
+  <app-navbar :routes="menuRoutes" />
+  <main class="container py-4 py-lg-5">
+    <router-view />
+  </main>
+  <footer class="border-top py-3 mt-auto">
+    <div class="container d-flex flex-wrap justify-content-between small text-body-secondary">
+      <span>LearnView &middot; more about learning than getting certified</span>
+      <a href="https://github.com/boaglio/learnview" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
 </template>
 
-<script> 
-
-import { routes }  from './routes';
-import SimpleMenu from './components/shared/SimpleMenu.vue'
+<script>
+import { routes } from './routes';
+import AppNavbar from './components/shared/AppNavbar.vue';
 
 export default {
   name: 'App',
-  components: { 
-   'simple-menu' : SimpleMenu
-  },
+  components: { AppNavbar },
   data() {
     return {
-      routes: routes.filter(route => route.menu)
-    }
+      menuRoutes: routes.filter(route => route.menu)
+    };
   }
-}
+};
 </script>
-
-<style>
-#app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-  margin-top: 60px;
-}
-</style>
