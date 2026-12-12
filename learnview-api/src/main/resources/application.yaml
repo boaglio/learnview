@@ -63,7 +63,7 @@ spring:
         activate:
             on-profile: docker
    mongodb:
-     host: localhost
+     host: db
      port: 27017
      database: learnview   
 load:

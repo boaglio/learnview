@@ -1,6 +1,6 @@
 package com.learnview.dto;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
@@ -12,7 +12,7 @@ public record TestResults(
         String testID,
         String username,
         String exam,
-        LocalDateTime when,
+        Instant when,
         Integer correct,
         Integer total,
         Integer position,

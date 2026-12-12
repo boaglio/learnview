@@ -33,7 +33,7 @@
     <section id="exams" class="mb-5">
       <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-1 mb-3">
         <h2 class="h4 mb-0">Start a new test</h2>
-        <span class="small text-body-secondary">You will answer as <strong>{{ user }}</strong></span>
+        <span class="small text-body-secondary">Answering as <strong>{{ user }}</strong> (you can change it on the next page)</span>
       </div>
 
       <div v-if="loadingExams" class="text-center py-5">
@@ -52,7 +52,7 @@
               <p class="small text-body-secondary mb-4">
                 {{ counts[exam.name] == null ? '...' : plural(counts[exam.name], 'question') }}
               </p>
-              <router-link :to="{ name: 'new_test', params: { exam: exam.name }, query: { user: user } }"
+              <router-link :to="{ name: 'new_test', params: { exam: exam.name }, }"
                            class="btn btn-accent w-100 mt-auto">Take test</router-link>
             </div>
           </div>
@@ -84,7 +84,7 @@
                 <td class="d-none d-md-table-cell">{{ test.username }}</td>
                 <td class="d-none d-sm-table-cell text-body-secondary small text-nowrap">{{ formatDate(test.when) }}</td>
                 <td>
-                  <span v-if="!test.completed" class="small text-body-secondary">{{ plural(test.total, 'question') }}</span>
+                  <span v-if="!test.completed" class="small text-body-secondary text-nowrap">{{ test.position }} of {{ test.total }} answered</span>
                   <div v-else class="d-flex align-items-center gap-2">
                     <div class="progress flex-grow-1" style="height: 8px" role="progressbar"
                          :aria-valuenow="percent(test)" aria-valuemin="0" aria-valuemax="100">
@@ -98,8 +98,10 @@
                   <span v-else class="badge rounded-pill text-bg-warning text-nowrap">In progress</span>
                 </td>
                 <td class="pe-4 text-end">
-                  <router-link :to="{ name: 'old_test', params: { id: test.id }, query: { exam: test.exam, user: test.username } }"
-                               class="btn btn-sm btn-outline-light">View</router-link>
+                  <router-link v-if="test.completed" :to="{ name: 'old_test', params: { id: test.id } }"
+                               class="btn btn-sm btn-outline-light">Review</router-link>
+                  <router-link v-else :to="{ name: 'run_test', params: { id: test.id } }"
+                               class="btn btn-sm btn-outline-accent">Continue</router-link>
                 </td>
               </tr>
             </tbody>
@@ -114,12 +116,14 @@
 import ExamService from '../domain/exam/ExamService';
 import TestService from '../domain/test/TestService';
 import examImage from '../domain/exam/examImage';
+import examTitle from '../domain/exam/examTitle';
+import { getUserName } from '../domain/test/userName';
 
 export default {
 
   data() {
     return {
-      user: "Anonymous User",
+      user: getUserName(),
       error: "",
       loadingExams: true,
       exams: [],
@@ -149,10 +153,7 @@ export default {
       return n + ' ' + word + (n === 1 ? '' : 's');
     },
 
-    // "JavaBasics" -> "Java Basics"; codes like "1Z0-819" stay as they are
-    examTitle(name) {
-      return (name || '').replace(/([a-z])([A-Z])/g, '$1 $2');
-    },
+    examTitle,
 
     initials(name) {
       return this.examTitle(name).split(/\s+/).map(w => w[0]).join('').slice(0, 3).toUpperCase();

@@ -79,3 +79,34 @@ textarea.code {
   border-color: rgba(var(--lv-accent-rgb), 0.6);
   box-shadow: 0 0 0 0.2rem rgba(var(--lv-accent-rgb), 0.2);
 }
+
+.bg-accent {
+  background-color: var(--lv-accent) !important;
+}
+
+.btn-outline-accent {
+  --bs-btn-color: var(--lv-accent);
+  --bs-btn-border-color: var(--lv-accent);
+  --bs-btn-hover-color: #0d1a14;
+  --bs-btn-hover-bg: var(--lv-accent);
+  --bs-btn-hover-border-color: var(--lv-accent);
+  --bs-btn-active-color: #0d1a14;
+  --bs-btn-active-bg: #36a071;
+  --bs-btn-active-border-color: #36a071;
+  --bs-btn-disabled-color: var(--lv-accent);
+  --bs-btn-disabled-border-color: var(--lv-accent);
+  font-weight: 600;
+}
+
+/* code of a question, as in an IDE */
+.code-block {
+  background: #0f1215;
+  border: 1px solid var(--bs-border-color);
+  border-left: 3px solid var(--lv-accent);
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #e6e6e6;
+  overflow-x: auto;
+}

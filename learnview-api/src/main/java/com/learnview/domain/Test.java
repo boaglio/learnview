@@ -1,6 +1,6 @@
 package com.learnview.domain;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,10 +23,11 @@ public class Test {
     private String        id;
     private String        username;
     private String        exam;
-    private LocalDateTime when;
+    private Instant when;
     private List<Answer>  answers;
     private Integer       correct;
     private int           total;
+    /** The furthest position answered so far (0 = none). */
     private int           position;
     private List<Integer> order;
     private boolean       completed;
@@ -36,8 +37,8 @@ public class Test {
 
     public Test(String username) {
         this.username = username;
-        this.when = LocalDateTime.now();
-        this.position = 1;
+        this.when = Instant.now();
+        this.position = 0;
         this.answers = new ArrayList<>();
     }
 
@@ -79,11 +80,11 @@ public class Test {
         this.exam = exam;
     }
 
-    public LocalDateTime getWhen() {
+    public Instant getWhen() {
         return when;
     }
 
-    public void setWhen(LocalDateTime when) {
+    public void setWhen(Instant when) {
         this.when = when;
     }
 

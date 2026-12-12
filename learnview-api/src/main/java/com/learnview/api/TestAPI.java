@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.learnview.LearnViewApplication;
+import com.learnview.domain.Option;
 import com.learnview.domain.Question;
 import com.learnview.domain.Test;
 import com.learnview.dto.Answer;
@@ -50,9 +51,9 @@ public class TestAPI {
     public RunningTest newTest(@RequestBody NewTestRequest request) {
 
         // validate input
-        if (request.exam() == null)
+        if (request.exam() == null || request.exam().isBlank())
             return RunningTest.error("[exam] parameter missing");
-        if (request.username() == null)
+        if (request.username() == null || request.username().isBlank())
             return RunningTest.error("[username] parameter missing");
 
         // get all questions
@@ -60,7 +61,7 @@ public class TestAPI {
         if (allQuestions.isEmpty())
             return RunningTest.error("exam [" + request.exam() + "] has no questions");
 
-        Test test = new Test(request.username());
+        Test test = new Test(request.username().strip());
         test.setExam(request.exam());
         test.setOrder(SortQuestions.getRandomQuestions(allQuestions.size()));
         test.setTotal(allQuestions.size());
@@ -70,15 +71,39 @@ public class TestAPI {
         log.info("created test {} for {} - exam {} - question random order: {}", test.getId(), test.getUsername(),
                 test.getExam(), test.getOrder());
 
-        Question firstQuestion = questionAt(allQuestions, test.getOrder(), 1).forTest();
-
-        // do not expose order/score to the client
-        test.setOrder(null);
-        test.setCorrect(null);
-        test.setAnswers(null);
-
         // return test + first question
-        return new RunningTest(null, firstQuestion, test);
+        return questionFor(test, allQuestions, 1);
+    }
+
+    /**
+     * A question of a test that is not completed yet, with the answer already
+     * given to it, if any. Without a position it is the first question not
+     * answered yet, to resume a test.
+     */
+    @PostMapping("/test/question")
+    public RunningTest getQuestion(@RequestBody TestResultRequest request) {
+
+        if (request.testID() == null)
+            return RunningTest.error("[testID] parameter missing");
+
+        Test test = testRepository.findById(request.testID()).orElse(null);
+        if (test == null)
+            return RunningTest.error("[testID] parameter invalid");
+        if (test.isCompleted())
+            return RunningTest.done(test.summary());
+
+        int position = Math.min(test.getPosition() + 1, test.getTotal());
+        if (request.position() != null) {
+            try {
+                position = Integer.parseInt(request.position());
+            } catch (NumberFormatException nfe) {
+                return RunningTest.error("[position] parameter invalid");
+            }
+        }
+        if (position < 1 || position > test.getTotal())
+            return RunningTest.error("[position] invalid value");
+
+        return questionFor(test, questionRepository.findByExamOrderByIdAsc(test.getExam()), position);
     }
 
     @PostMapping("/test/next-question")
@@ -101,48 +126,51 @@ public class TestAPI {
             return RunningTest.error("[testID] parameter invalid");
         if (position < 1 || position > test.getTotal())
             return RunningTest.error("[position] invalid value");
+        if (test.isCompleted())
+            return RunningTest.done(test.summary());
 
-        Question nextQuestion = null;
+        List<Question> allQuestions = questionRepository.findByExamOrderByIdAsc(test.getExam());
 
-        if (!test.isCompleted()) {
+        // the answer must be for the question at that position
+        if (!questionAt(allQuestions, test.getOrder(), position).id().equals(answer.questionID()))
+            return RunningTest.error("[questionID] is not the question at position " + position);
 
-            List<Question> allQuestions = questionRepository.findByExamOrderByIdAsc(test.getExam());
+        // save answer, replacing any previous answer to the same question
+        test.getAnswers().removeIf(a -> a.questionID().equals(answer.questionID()));
+        test.getAnswers().add(answer.toStored());
+        // position = the furthest question answered, so going back does not lose progress
+        test.setPosition(Math.max(test.getPosition(), position));
 
-            // save answer, replacing any previous answer to the same question
-            test.getAnswers().removeIf(a -> a.questionID().equals(answer.questionID()));
-            test.getAnswers().add(answer.toStored());
-            test.setPosition(position);
-
-            int lastQuestion = test.getTotal();
-            if (lastQuestion == position) {
-                log.info("last question: {} position: {}", lastQuestion, position);
-                // grade the test
-                Map<String, Question> questionMap = allQuestions.stream()
-                        .collect(Collectors.toMap(Question::id, Function.identity()));
-
-                test.getAnswers().replaceAll(a -> {
-                    Question rightQuestion = questionMap.get(a.questionID());
-                    return a.withCorrect(rightQuestion != null && rightQuestion.isCorrectAnswer(a.options()));
-                });
-                test.setCorrect((int) test.getAnswers().stream().filter(a -> Boolean.TRUE.equals(a.correct())).count());
-                test.setCompleted(true);
-
-                testRepository.save(test);
-
-            } else {
-
-                log.info("current position: {}", position);
-                nextQuestion = questionAt(allQuestions, test.getOrder(), position + 1).forTest();
-                testRepository.save(test);
-
-                test.setCorrect(null);
-                test.setAnswers(null);
-            }
+        if (position < test.getTotal()) {
+            log.info("test {} answered position: {}", test.getId(), position);
+            testRepository.save(test);
+            return questionFor(test, allQuestions, position + 1);
         }
 
-        test.setOrder(null);
+        // last question answered: grade the test
+        log.info("test {} last question answered, grading", test.getId());
+        Map<String, Question> questionMap = allQuestions.stream()
+                .collect(Collectors.toMap(Question::id, Function.identity()));
 
-        return new RunningTest(null, nextQuestion, test);
+        test.getAnswers().replaceAll(a -> {
+            Question rightQuestion = questionMap.get(a.questionID());
+            return a.withCorrect(rightQuestion != null && rightQuestion.isCorrectAnswer(a.options()));
+        });
+        test.setCorrect((int) test.getAnswers().stream().filter(a -> Boolean.TRUE.equals(a.correct())).count());
+        test.setCompleted(true);
+        testRepository.save(test);
+
+        return RunningTest.done(test.summary());
+    }
+
+    /** The question at a position, as the test-taker sees it, plus the test without order or score. */
+    private static RunningTest questionFor(Test test, List<Question> allQuestions, int position) {
+        Question question = questionAt(allQuestions, test.getOrder(), position);
+        List<Option> previous = test.getAnswers().stream().filter(a -> a.questionID().equals(question.id()))
+                .findFirst().map(Answer::options).orElse(null);
+        Test summary = test.summary();
+        summary.setCorrect(null);
+        return RunningTest.at(question.forTest(previous), summary, position, question.correctCount());
     }
 
     /** The question at the given (1-based) test position. */
@@ -172,6 +200,9 @@ public class TestAPI {
             return TestResults.error("[testID] parameter invalid");
         if (position < 1 || position > test.getTotal())
             return TestResults.error("[position] parameter invalid");
+        // answers are only shown once the test is over
+        if (!test.isCompleted())
+            return TestResults.error("test is not completed yet");
 
         List<Question> allQuestions = questionRepository.findByExamOrderByIdAsc(test.getExam());
         Question storedQuestion = questionAt(allQuestions, test.getOrder(), position);

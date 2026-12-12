@@ -76,6 +76,20 @@ class QuestionLogicTest {
     }
 
     @Test
+    void questionForTestKeepsOnlyThePreviousSelection() {
+        Question q = question().withCorrectSelected().forTest(List.of(option("a", null, true), option("b", null, false)));
+        assertThat(q.options()).extracting(Option::selected).containsExactly(true, false, false);
+        assertThat(q.options()).allSatisfy(o -> assertThat(o.correct()).isNull());
+        assertThat(question().correctCount()).isEqualTo(2);
+    }
+
+    @Test
+    void correctCountIsNotSentAsJson() {
+        String json = tools.jackson.databind.json.JsonMapper.builder().build().writeValueAsString(question().forTest());
+        assertThat(json).doesNotContain("correctCount").contains("\"optSize\":3");
+    }
+
+    @Test
     void questionJsonWithoutOptSizeLoads() {
         String json = """
                 {"id":"x-001","exam":"x","tags":"one","options":[{"option":"a","correct":true},{"option":"b"}]}

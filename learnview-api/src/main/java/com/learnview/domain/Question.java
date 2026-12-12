@@ -35,6 +35,24 @@ public record Question(
         return new Question(id, category, subcategory, exam, text, code, plainOptions, null, null, null);
     }
 
+    /**
+     * The question as shown to someone taking a test, with the options they
+     * already selected (matched by text) marked.
+     */
+    public Question forTest(List<Option> userOptions) {
+        Set<String> selected = userOptions == null ? Set.of()
+                : userOptions.stream().filter(o -> Boolean.TRUE.equals(o.selected())).map(Option::option)
+                        .collect(Collectors.toSet());
+        List<Option> plainOptions = options == null ? List.of()
+                : options.stream().map(o -> new Option(o.option(), selected.contains(o.option()), null, null)).toList();
+        return new Question(id, category, subcategory, exam, text, code, plainOptions, null, null, null);
+    }
+
+    /** Number of correct options, so the test page knows whether to offer one choice or several. */
+    public int correctCount() {
+        return options == null ? 0 : (int) options.stream().filter(o -> Boolean.TRUE.equals(o.correct())).count();
+    }
+
     /** The same question with every correct option marked as selected. */
     public Question withCorrectSelected() {
         List<Option> marked = options == null ? List.of() : options.stream().map(Option::withCorrectSelected).toList();
