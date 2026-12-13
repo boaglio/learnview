@@ -38,7 +38,9 @@ Stop everything with Ctrl+C (or `docker compose down` from another terminal). Da
 
 1. On the home page, pick an exam and click **Take test**, then enter your name (the app is stand-alone: no accounts, the name is remembered in your browser).
 2. Answer one question at a time (keys `1`-`5` pick an option, arrows move). Questions with more than one right option use checkboxes. You can go back and change an answer, or leave and **Continue** later from the home page.
-3. Answering the last question grades the test. The review shows your choice, the right answer, why each option is right or wrong, and a link to the source.
+3. Answering the last question grades the test. The review shows your choice, the right answer, why each option is right or wrong, and a link to the source. Tick **Only wrong answers** to review just the misses.
+
+Past tests are listed on the home page; open one to see its review again.
 
 ## shots
 
@@ -51,13 +53,40 @@ You don't need to code to help, you can provide new questions for our exams (or 
 
 So far we have these exams:
 
-- Java Basics (JavaBasics) - 10 questions on variables, operators, strings, arrays, switch and methods
-- Java 11 exam (1Z0-819)
-- MockTest (internal usage for unit test)
+| Exam                  | Folder       | Questions | Topics                                                   |
+|-----------------------|--------------|-----------|----------------------------------------------------------|
+| Java Basics           | `JavaBasics` | 10        | variables, operators, strings, arrays, switch, methods   |
+| Java 11 (1Z0-819)     | `1Z0-819`    | 1         | needs more questions!                                    |
+| MockTest              | `MockTest`   | 3         | internal, used by the unit tests                         |
 
-All questions are in the `learnview-api/load/<exam>/` folders, one JSON file per question.
+All questions are in the `learnview-api/load/<exam>/` folders, one JSON file per question (`001.json`, `002.json`, ...). A new folder becomes a new exam.
 
-You can edit a JSON file yourself or use "Submit New Question" option. 
+There are two ways to add a question:
+
+- **Write the JSON file** yourself, copying an existing one, and open a pull request.
+- **Use "Submit a Question"** in the app. It saves the question in your local database and shows its JSON; save that JSON as `learnview-api/load/<exam>/<number>.json` and open a pull request so everyone gets it.
+
+A question looks like this:
+
+```json
+{
+    "id": "JavaBasics-001",
+    "category": "Java",
+    "subcategory": "variables",
+    "exam": "JavaBasics",
+    "tags": ["variables", "easy"],
+    "text": "What is the result of compiling and running this code?",
+    "code": "public class Main { ... }",
+    "options": [
+        { "option": "It prints 0",       "answer": "Why this is wrong.", "correct": false },
+        { "option": "Compilation fails", "answer": "Why this is right.", "correct": true }
+    ],
+    "explanation": "The full explanation shown in the review.",
+    "source": { "description": "JLS 16 - Definite Assignment", "link": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-16.html" }
+}
+```
+
+`code` is optional. Mark more than one option `correct` for a multiple-answer question. Please give every option an `answer` and add a `source` that backs the right answer.
 
 
 # How to code this project
@@ -76,6 +105,19 @@ And then you are free to navigate and take your test.
 
 API Doc is here: http://localhost:9000/swagger-ui/index.html (OpenAPI JSON at http://localhost:9000/api-docs)
 
+Main endpoints (all under `/api`):
+
+| Method | Path                    | What it does                                       |
+|--------|-------------------------|----------------------------------------------------|
+| GET    | `/exams`                | list the exams                                     |
+| GET    | `/questions/exam/{exam}`| all questions of an exam                           |
+| POST   | `/question/new`         | save a submitted question                          |
+| GET    | `/tests`                | past and running tests                             |
+| POST   | `/test`                 | start a test                                       |
+| POST   | `/test/next-question`   | answer the current question and get the next one   |
+| POST   | `/test/question`        | revisit or resume a question with its earlier answer |
+| POST   | `/test/results`         | results of a completed test                        |
+
 ## Running outside Docker
 
 Start only the database with `docker compose up -d db` (MongoDB on localhost:27017), then:
@@ -84,7 +126,7 @@ API (needs JDK 25; the Maven wrapper downloads Maven):
 
 ```
 $ cd learnview-api
-$ ./mvnw verify            # build + unit tests
+$ ./mvnw verify            # build + unit tests (no database needed)
 $ ./mvnw spring-boot:run   # http://localhost:9000
 ```
 
@@ -108,6 +150,6 @@ Keep the front end on port 8080: the API only accepts browser requests (CORS) fr
 
 ## Before coding
 
-Please take a look at available issues, there are some job that need to be done. 
+Please take a look at the [open issues](https://github.com/boaglio/learnview/issues): there is work waiting to be done.
 
 
