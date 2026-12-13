@@ -7,22 +7,38 @@ Learn View is more about learning than getting certified
 
 The only requirement is [Docker](https://docs.docker.com/get-docker/) (with Compose v2, included in Docker Desktop).
 
-Start the app and open it in your browser:
+Get the code:
+
+```
+$ git clone https://github.com/boaglio/learnview/
+$ cd learnview
+```
+
+Then start the app and open it in your browser with one of the start scripts:
 
 | System          | Start                    |
 |-----------------|--------------------------|
 | Linux / macOS   | `./start.sh`             |
 | Windows         | double-click `start.bat` |
 
-The script runs Docker Compose in its terminal window, showing the logs, and opens http://localhost:8080 in your browser once the app answers. The first start builds the images and takes a few minutes. Press Ctrl+C in that window to stop everything.
+### What the start scripts do
 
-Or do it by hand:
+1. Check that Docker is installed and running (and, on Linux / macOS, that the `docker compose` command is there). If not, they say what is missing and stop.
+2. Run `docker compose up --build` in the foreground, so the window shows the logs of all three containers. The first start builds the images and takes a few minutes; later starts only rebuild what changed.
+3. In the background, poll the API health check (http://localhost:9000/actuator/health) and the web app (http://localhost:8080) every 2 seconds. When both answer, they print `LearnView is running at http://localhost:8080` and open it in your default browser:
+   - `start.sh` uses `xdg-open` on Linux, `open` on macOS, and the Windows browser when run inside WSL;
+   - `start.bat` uses `start`, waiting in a second, minimized window, and gives up after 20 minutes (for example, when the build failed).
+4. Press **Ctrl+C** in the window to stop everything. Your questions and tests are kept in `./mongodb-data`, so the next start picks up where you left off.
+
+Run the script again any time: it is also how you update to the latest code after a `git pull`.
+
+### Without the scripts
 
 ```
-$ git clone https://github.com/boaglio/learnview/
-$ cd learnview
 $ docker compose up --build
 ```
+
+and open http://localhost:8080 when the API logs say it has started.
 
 It runs three containers:
 
@@ -42,9 +58,23 @@ Stop everything with Ctrl+C (or `docker compose down` from another terminal). Da
 
 Past tests are listed on the home page; open one to see its review again.
 
-## shots
+## Screenshots
 
-![home](doc/learnview1.png "Home")
+Home: pick an exam
+
+![Home](doc/home.png "Home")
+
+Start a test
+
+![Start a test](doc/new-test.png "Start a test")
+
+Answer one question at a time
+
+![Question](doc/question.png "Question")
+
+Review your answers
+
+![Review](doc/review.png "Review")
 
 
 # How to help
